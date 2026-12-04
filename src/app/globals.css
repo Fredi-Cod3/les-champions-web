@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+/* =====================================================================
+   LES CHAMPIONS : thème « tableau de stade » (v2)
+   Mode SOMBRE par défaut. Le mode clair s'active avec data-theme="light"
+   sur <html> (bouton soleil / lune, choix mémorisé dans le navigateur).
+   ===================================================================== */
+:root {
+  --ink: #070a07;          /* fond */
+  --paper: #0d140e;        /* cartes */
+  --paper2: #151f16;       /* surfaces secondaires */
+  --fgc: 238 234 219;      /* texte (RVB, pour les transparences) */
+  --fg: rgb(var(--fgc));
+  --lime: #b6ff2e;         /* vert vif : boutons, sélection */
+  --accent: #b6ff2e;       /* accent des textes et chiffres */
+  --onlime: #070a07;       /* texte sur fond vert vif */
+  --pend: #ffb020;         /* en attente */
+  --book: #ff5a4e;         /* réservé / refus */
+  --line: rgb(var(--fgc) / 0.14);
+  --muted: rgb(var(--fgc) / 0.6);
+  --r: 6px;
+  --f-display: var(--font-anton), "Anton", "Bebas Neue", "Oswald", "Impact", "Arial Narrow", sans-serif;
+  --f-body: var(--font-grotesk), "Space Grotesk", "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --f-mono: var(--font-jbmono), "JetBrains Mono", "DejaVu Sans Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+html[data-theme="light"] {
+  --ink: #eeeadb;
+  --paper: #f7f3e8;
+  --paper2: #e6e0cd;
+  --fgc: 12 20 13;
+  --accent: #1d6a2b;
+  --pend: #a85a00;
+  --book: #c62828;
+  color-scheme: light;
+}
+
+/* Les couleurs Tailwind (bg-ink, text-cream, bg-neon...) suivent le thème :
+   l'espace administrateur change donc aussi de mode sans être réécrit. */
+@theme inline {
+  --color-ink: var(--ink);
+  --color-pitch: var(--paper);
+  --color-pitch-light: var(--paper2);
+  --color-neon: var(--accent);
+  --color-cream: rgb(var(--fgc));
+  --color-white: rgb(var(--fgc));
+  --color-free: var(--accent);
+  --color-pending: var(--pend);
+  --color-booked: var(--book);
+
+  --font-sans: var(--f-body);
+  --radius-card: 6px;
+  --radius-lg: 6px;
+  --radius-xl: 6px;
+  --radius-2xl: 6px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+html.menu-open {
+  overflow: hidden;
+}
+body {
+  background: var(--ink);
+  color: var(--fg);
+  font-family: var(--f-body);
+  overflow-x: hidden;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Icône du bouton de thème : soleil en mode sombre, lune en mode clair */
+html[data-theme="light"] .i-sun { display: none; }
+html:not([data-theme="light"]) .i-moon { display: none; }
+
+/* ---- Espace administrateur : mêmes polices et même ambiance ---- */
+.adm h1, .adm h2, .adm h3 {
+  font-family: var(--f-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+  line-height: 1.1;
+}
+
+/* Champs de formulaire de l'admin (classe "input") */
+.input {
+  width: 100%;
+  border-radius: var(--r);
+  border: 1px solid rgb(var(--fgc) / 0.18);
+  background: color-mix(in srgb, var(--ink) 70%, transparent);
+  padding: 0.75rem 1rem;
+  color: var(--fg);
+  transition: border-color 0.2s;
+}
+.input::placeholder { color: rgb(var(--fgc) / 0.35); }
+.input:focus { border-color: var(--accent); outline: none; }
+.input:disabled { opacity: 0.5; }
+select.input option { background: var(--paper); color: var(--fg); }
+
+/* Focus visible pour le clavier */
+:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 2px;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fade-up 0.5s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .fade-up { animation: none; }
+}
